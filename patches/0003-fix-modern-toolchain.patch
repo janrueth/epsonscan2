@@ -1,0 +1,22 @@
+--- a/src/Controller/Src/Filter/GrayToMono.hpp
++++ b/src/Controller/Src/Filter/GrayToMono.hpp
+@@ -24,7 +24,8 @@
+ #include "ModelInfo.hpp"
+ #include "Filter.hpp"
+ #include "../FileFormat/FFManager.hpp"
+-#define CONVERT_TO_GAMMA22(x) (255.*pow(((x)/255.) , (1.0/2.2)))
++#include <cmath>
++#define CONVERT_TO_GAMMA22(x) (255.*std::pow(((x)/255.) , (1.0/2.2)))
+ namespace epsonscan
+ {
+     class GrayToMono : public Filter
+--- a/thirdparty/zlib/gzguts.h
++++ b/thirdparty/zlib/gzguts.h
+@@ -20,6 +20,7 @@
+ 
+ #include <stdio.h>
+ #include "zlib.h"
++#include <unistd.h>
+ #ifdef STDC
+ #  include <string.h>
+ #  include <stdlib.h>

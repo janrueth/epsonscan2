@@ -1,8 +1,6 @@
-diff --git a/src/SaneWrapper/backend.cpp b/src/SaneWrapper/backend.cpp
-index fd839da..cacc83c 100644
 --- a/src/SaneWrapper/backend.cpp
 +++ b/src/SaneWrapper/backend.cpp
-@@ -544,8 +544,8 @@ bool handle_scan_area (Epson_Scanner *s, double* current_pixel_x, double* curren
+@@ -381,8 +381,8 @@
      *current_pixel_x = calculate_pixel_size(base_res, 148);
      *current_pixel_y = calculate_pixel_size(base_res, 100);
    }else if(s->hw->sv->device_data.ScanArea.FixedSize == PlasticCard){
@@ -13,11 +11,9 @@ index fd839da..cacc83c 100644
    }else if(s->hw->sv->device_data.ScanArea.FixedSize == Tabloid){
      *current_pixel_x = calculate_pixel_size(base_res, 279);
      *current_pixel_y = calculate_pixel_size(base_res, 432);
-diff --git a/src/SaneWrapper/epsonscan.cpp b/src/SaneWrapper/epsonscan.cpp
-index c349626..772b3f6 100644
 --- a/src/SaneWrapper/epsonscan.cpp
 +++ b/src/SaneWrapper/epsonscan.cpp
-@@ -1302,6 +1302,8 @@ select_current_doc_size(Epson_Scanner * s, SCANPARA device_data)
+@@ -1062,6 +1062,8 @@
      s->hw->cur_doc_size = DOC_POSTCARD_L_STR;
    }else if(device_data.ScanArea.FixedSize == PlasticCard){
      s->hw->cur_doc_size = DOC_PLASTICCARD_STR;
@@ -26,7 +22,7 @@ index c349626..772b3f6 100644
    }else if(device_data.ScanArea.FixedSize == Tabloid){
      s->hw->cur_doc_size = DOC_TABLOID_STR;
    }else if(device_data.ScanArea.FixedSize == Maximum_Size){
-@@ -1357,6 +1359,8 @@ set_fixed_size(Epson_Scanner * s, SANE_String value)
+@@ -1116,6 +1118,8 @@
      s->hw->sv->device_data.ScanArea.FixedSize = Postcard_Landscape;
    }else if(strcmp(value, DOC_PLASTICCARD_STR) == 0){
      s->hw->sv->device_data.ScanArea.FixedSize = PlasticCard;
@@ -35,29 +31,23 @@ index c349626..772b3f6 100644
    }else if(strcmp(value, DOC_TABLOID_STR) == 0){
      s->hw->sv->device_data.ScanArea.FixedSize = Tabloid;
    }else if(strcmp(value, DOC_MAXIMUM_STR) == 0){
-@@ -1505,13 +1509,13 @@ create_document_size_list (device *dev)
- 
+@@ -1240,11 +1244,12 @@
+   }
    if(min_x_inchi <= 2.1 && 2.1 <= max_x_inchi){
      if(min_y_inchi <= 3.4 && 3.4 <= max_y_inchi){
--      //dev->document_size[item_num++] = DOC_PLASTICCARD_STR;
 +      dev->document_size[item_num++] = DOC_PLASTICCARD_STR;
      }
    }
- 
    if(min_x_inchi <= 3.4 && 3.4 <= max_x_inchi){
      if(min_y_inchi <= 2.1 && 2.1 <= max_y_inchi){
 -      dev->document_size[item_num++] = DOC_PLASTICCARD_STR;
 +      dev->document_size[item_num++] = DOC_PLASTICCARD_L_STR;
      }
    }
- 
-@@ -1965,10 +1969,10 @@ handle_scan_area (Epson_Scanner *s, SANE_String value)
-   }else if(strcmp(value, DOC_POSTCARD_L_STR) == 0){
+   dev->document_size[item_num++] = DOC_MAXIMUM_STR;
+@@ -1643,6 +1648,9 @@
      current_pixel_x = calculate_pixel_size(base_res, 148);
      current_pixel_y = calculate_pixel_size(base_res, 100);
--  /*}else if(strcmp(value, DOC_PLASTICCARD_STR) == 0){
--    current_pixel_x = calculate_pixel_size(base_res, 54);
--    current_pixel_y = calculate_pixel_size(base_res, 85.6);*/
    }else if(strcmp(value, DOC_PLASTICCARD_STR) == 0){
 +    current_pixel_x = calculate_pixel_size(base_res, 54);
 +    current_pixel_y = calculate_pixel_size(base_res, 85.6);
@@ -65,11 +55,9 @@ index c349626..772b3f6 100644
      current_pixel_x = calculate_pixel_size(base_res, 85.6);
      current_pixel_y = calculate_pixel_size(base_res, 54);
    }else if(strcmp(value, DOC_TABLOID_STR) == 0){
-diff --git a/src/Standalone/commandlinemode.cpp b/src/Standalone/commandlinemode.cpp
-index 24a7215..969ffbe 100644
 --- a/src/Standalone/commandlinemode.cpp
 +++ b/src/Standalone/commandlinemode.cpp
-@@ -426,8 +426,8 @@ void CommandLineMode::ScanStart(const char* target_device, const char* settings_
+@@ -363,8 +363,8 @@
      if(sv->device_data.ScanArea.FixedSize != Manual){
          this->UpdateScanArea(sv->device_data.ScanArea, sv->device_data.Resolution.select);
      }else {
@@ -78,9 +66,9 @@ index 24a7215..969ffbe 100644
 +        sv->device_data.ScanArea.ScanAreaWidth.select = (double)sv->device_data.ScanArea.ScanAreaWidth.select / 100 * sv->device_data.Resolution.select;
 +        sv->device_data.ScanArea.ScanAreaHeight.select = (double)sv->device_data.ScanArea.ScanAreaHeight.select / 100 * sv->device_data.Resolution.select;
      }
- 
-     //scanning roop
-@@ -810,8 +810,8 @@ void CommandLineMode::UpdateScanArea(SCAN_AREA_VALUE& scan_area_parameter, int r
+     do{
+         sv->scanning_status = SAVE;
+@@ -669,8 +669,8 @@
          scan_area_parameter.ScanAreaWidth.select = calculate_pixel_size(148, resolution);
          scan_area_parameter.ScanAreaHeight.select = calculate_pixel_size(100, resolution);
      }else if(scan_area_parameter.FixedSize == PlasticCard){
