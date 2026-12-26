@@ -71,3 +71,13 @@ architecture-specific library paths and symlinks.
 Hardware validation of these updated packages is pending.
 Other architectures and Debian releases have not yet been
 validated with this update.
+
+
+### Source archive download
+
+If Epson's download server rejects automated requests,
+the Makefile falls back to an unmodified source archive
+mirror. The SHA256 checksum is verified before extraction.
+
+The download URLs can be overridden using SOURCE_URL
+and SOURCE_MIRROR.

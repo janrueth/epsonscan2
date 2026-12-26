@@ -2,6 +2,9 @@ MAINTAINER="Jan Rüth"
 CONTACT="epsonscan2@djiehmail.com"
 VERSION=6.7.80.0-1
 FILE=epsonscan2-${VERSION}.src.tar.gz
+SOURCE_URL ?= https://support.epson.net/linux/src/scanner/epsonscan2/${FILE}
+SOURCE_MIRROR ?= https://github.com/Gerry179/epsonscan2/releases/download/epson-source-${VERSION}/${FILE}
+SOURCE_SHA256 = f8d617892e75fb43404824e627a4c5894f7e1283bb9840d7cdecfbcef24b2097
 PACKAGEVERSION_MAJOR=0
 PACKAGEVERSION_MINOR=1
 # we keep the original version as a suffix
@@ -18,8 +21,12 @@ artifacts:
 
 epsonscan2:
 ifeq ("$(wildcard $(FILE))", "")
-	wget https://support.epson.net/linux/src/scanner/epsonscan2/${FILE}
+	wget -O "${FILE}.tmp" "${SOURCE_URL}" || \
+	    wget -O "${FILE}.tmp" "${SOURCE_MIRROR}"
+	echo "${SOURCE_SHA256}  ${FILE}.tmp" | sha256sum -c -
+	mv "${FILE}.tmp" "${FILE}"
 endif
+	echo "${SOURCE_SHA256}  ${FILE}" | sha256sum -c -
 	mkdir -p epsonscan2
 	tar -xzf ${FILE} --strip-components=1 -C epsonscan2
 
