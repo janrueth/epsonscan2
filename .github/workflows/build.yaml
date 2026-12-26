@@ -8,12 +8,13 @@ jobs:
 
     # Build for arm64 and armv7
     strategy:
+      fail-fast: false
       matrix:
         include:
           - arch: aarch64
-            distro: bullseye
+            distro: bookworm
           - arch: armv7
-            distro: bullseye
+            distro: bookworm
     steps:
       # Checkout the repo to $PWD
       - uses: actions/checkout@v3
