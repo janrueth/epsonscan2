@@ -1,5 +1,11 @@
-for patch in $(ls | grep ".patch$" | sort -t"-" -k1,1 -n)
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export LC_ALL=C
+
+for patch in ./*.patch
 do
     echo "Patching $patch"
-    patch --verbose -d ../epsonscan2 -p1 < $patch
+    patch --batch --forward --fuzz=0 \
+        -d ../epsonscan2 -p1 < "$patch"
 done

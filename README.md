@@ -40,3 +40,34 @@ To use the latter, one requires a config that is not too easy to get right (e.g.
 I ended up using the UI version to create a config as the UI checks the scanner's capabilities and shows you what you can configure.
 
 I also found that the linux version of epsonscan2 is not as powerfull on my scanner as the MacOS counterpart, e.g., that is better at cropping a picture and e.g., allows to remove punch holes. The latter is even a setting but is not functional for me.
+
+## Native ARM64 build on Debian 13 (Trixie)
+
+Tested build environment:
+
+- Raspberry Pi 5 (aarch64)
+- Debian 13 (Trixie)
+- GCC 14.2.0
+- CMake 3.31.6
+- Epson Scan 2 6.7.80.0-1
+
+With the required build dependencies installed, run from
+a fresh checkout:
+
+    make prepare
+    make full
+
+Alternatively, for a package without GUI dependencies:
+
+    make prepare
+    make headless
+
+Both variants successfully generate ARM64 Debian packages
+in the artifacts directory.
+
+The packages contain the SANE backend, udev rules and
+architecture-specific library paths and symlinks.
+
+Hardware validation of these updated packages is pending.
+Other architectures and Debian releases have not yet been
+validated with this update.

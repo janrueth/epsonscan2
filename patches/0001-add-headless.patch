@@ -67,7 +67,7 @@ index 32ea6ca..79b46d5 100644
  INCLUDE_DIRECTORIES(
  ../
  ../../
-@@ -39,132 +45,146 @@ INCLUDE_DIRECTORIES(
+@@ -39,133 +45,147 @@ INCLUDE_DIRECTORIES(
  ../CommonUtility/utils
  )
  
@@ -173,6 +173,7 @@ index 32ea6ca..79b46d5 100644
 +        documentsizesettingdialog.cpp
 +        blackedgeinscribecheckbox.cpp
 +        focuspositionsettingdialog.cpp
++        edgecorrection.cpp
 +        autocroppinginscribedcheckbox.cpp
 +        ${UI_FILES}
 +        ${QRC_FILES}
@@ -289,6 +290,7 @@ index 32ea6ca..79b46d5 100644
 -    documentsizesettingdialog.cpp
 -    blackedgeinscribecheckbox.cpp
 -    focuspositionsettingdialog.cpp
+-    edgecorrection.cpp
 -    autocroppinginscribedcheckbox.cpp
 -	${UI_FILES}
 -   	${QRC_FILES}
